@@ -141,7 +141,10 @@ h1 i{font-style:italic;color:var(--terra)}
   .logo img{height:54px}
   .stamp{margin:-6px 2px 4px}
 }
-.actions{position:sticky;bottom:0;padding:10px 0 2px;background:linear-gradient(180deg,rgba(255,253,251,0),var(--white) 40%);z-index:2}
+.voltar-site{display:block;width:max-content;margin:10px auto 0;padding:4px 10px;font-family:var(--sans);font-size:.78rem;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.voltar-site:hover{color:var(--cereja)}
+.actions .voltar-site{flex:0 0 100%;width:auto;text-align:center;margin:0;padding:2px 10px 4px}
+.actions{position:sticky;bottom:0;padding:10px 0 2px;row-gap:4px;background:linear-gradient(180deg,rgba(255,253,251,0),var(--white) 40%);z-index:2}
 
 /* resultado */
 .recs{display:grid;gap:14px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));margin-bottom:26px}
@@ -237,7 +240,7 @@ h1 i{font-style:italic;color:var(--terra)}
     <a class="logo" href="#" onclick="refazer();return false" aria-label="it's COOL, prazer e bem-estar íntimo"><img src="logo.png?v=1" alt="it's COOL"></a>
     <button class="btn ghost" id="btnBack" type="button">Voltar</button>
   </header>
-  <div class="stamp">versão 50</div>
+  <div class="stamp">versão 51</div>
   <main id="view"></main>
 </div>
 
@@ -246,6 +249,7 @@ h1 i{font-style:italic;color:var(--terra)}
    LINKS DO SITE (trocar pelos endereços reais do Wix)
    ============================================================ */
 const URL_SITE='https://www.itscoolprazerebemestar.com.br/';
+const VOLTAR=`<a class="voltar-site" href="${URL_SITE}" target="_blank" rel="noopener">Voltar ao site</a>`;
 /* páginas de categoria que existem no site (conferidas no site em 30/10/2026) */
 const CATURL={
   'vib-externo':'não-penetráveis','vib-interno':'penetráveis','vib-dois':'de-casal','vib-comecar':'vibradores-1','vib-sensacoes':'dupla-estimulação','vib-peniano':'anéis-penianos',
@@ -1068,6 +1072,7 @@ function welcome(){
       <li><span class="t"><b>Feito pra quem</b> nunca entrou numa loja.</span></li>
     </ul>
     <button class="btn primary cta" onclick="go(0)">Responder e descobrir meus produtos</button>
+    ${VOLTAR}
   </div>`;
 }
 const ICONS={
@@ -1086,7 +1091,7 @@ function question(s,n,total){
     return `<li><button type="button" class="opt ${isMulti?'multi':''} ${s.icons?'ic':''} ${on?'on':''}" data-v="${v}" onclick="pick('${s.id}','${v}')"><span class="box"></span>${ic}<span class="t"><b>${l}</b>${h?`<span>${h}</span>`:''}</span></button></li>`;
   }).join('');
   const temResposta=isMulti?(cur||[]).length>0:!!cur;
-  const cont=`<div class="actions"><button class="btn primary" id="btnNext" onclick="next()" ${temResposta?'':'disabled'}>Continuar</button></div>`;
+  const cont=`<div class="actions"><button class="btn primary" id="btnNext" onclick="next()" ${temResposta?'':'disabled'}>Continuar</button>${VOLTAR}</div>`;
   const num={1:'uma',2:'duas',3:'três'};
   const qtd=!isMulti?'Escolha uma opção':s.max?`Escolha até ${num[s.max]||s.max}`:'Marque quantas quiser';
   const subLimpo=(s.sub||'').replace(/^(Até (uma|duas|três|dois)\.|Pode marcar (mais de um|mais de uma|várias|os dois|quantos fizerem sentido|mais de uma, ou nenhuma)\.|Escolha (uma|até três|até duas)\.)\s*/i,'').replace(/\s*(Pode marcar (mais de um|mais de uma|várias|os dois|quantos fizerem sentido|mais de uma, ou nenhuma)\.|Até (uma|duas|três|dois)\.)/gi,'').trim();
