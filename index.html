@@ -2,6 +2,21 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics 4 (mesma propriedade da loja) + Google Ads. Quiz e loja ficam no mesmo domínio raiz, então o cookie é compartilhado e a visita continua a mesma. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QL2RFQE49X"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-QL2RFQE49X',{cookie_domain:'itscoolprazerebemestar.com.br'});
+gtag('config','AW-18501553962');
+function track(ev,p){try{gtag('event',ev,p||{});}catch(e){}}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+  if(a.href.indexOf('www.itscoolprazerebemestar.com.br')<0) return;
+  track('quiz_click_site',{link_url:a.href,link_tipo:a.classList.contains('prod')?'produto':(a.classList.contains('primary')?'categoria':'outro'),transport_type:'beacon'});
+});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>it's COOL · Qual é o seu match?</title>
 <link rel="icon" href="simbolo.png?v=1">
@@ -1057,7 +1072,8 @@ function render(){
   const answerable=vis.filter(x=>x.type!=='result').length;
   const pct=s.type==='result'?100:Math.round(idx/answerable*100);
   const bar=`<div class="progress"><i style="width:${pct}%"></i></div>`;
-  if(s.type==='result'){document.body.classList.add('res'); view.innerHTML=resultado(montar(answers));}
+  if(idx===0&&!window.__qStart){window.__qStart=1; track('quiz_start');}
+  if(s.type==='result'){document.body.classList.add('res'); const R=montar(answers); view.innerHTML=resultado(R); if(!window.__qDone){window.__qDone=1; track('quiz_complete',{quiz_caminho:String(pathOf(answers)||''),quiz_categorias:R.recs.map(r=>r.id).join(',')});}}
   else view.innerHTML=`<div class="qwrap"><div class="card">${bar}${question(s,idx+1,answerable)}</div></div>`;
   window.scrollTo(0,0);
 }
@@ -1117,7 +1133,7 @@ function limpar(id){
 function go(i){idx=i; render();}
 function next(){idx=Math.min(idx+1,visible().length-1); render();}
 btnBack.onclick=()=>{idx=Math.max(-1,idx-1); render();};
-function refazer(){answers={}; idx=-1; render();}
+function refazer(){answers={}; idx=-1; window.__qStart=0; window.__qDone=0; render();}
 
 /* "Por que pra você" com tamanho parecido em todos os cards: curto demais ganha a descrição
    da categoria; longo demais é cortado no fim de uma frase. */
